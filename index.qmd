@@ -11,12 +11,13 @@ format:
     code-fold: show
     code-tools: true
     highlight-style: github
-    number-sections: true
+    number-sections: false
     smooth-scroll: true
 execute:
   warning: false
   message: false
   echo: true
+jupyter: python3
 ---
 
 ```{python}
@@ -37,6 +38,39 @@ warnings.filterwarnings("ignore")
 
 ---
 
+# How to Practice
+
+All exercises are done as Python scripts (`.py` files) in **Google Antigravity IDE**. You need two programs. Install Python first, because Antigravity IDE does not replace it.
+
+| Program | Role | Download |
+|---------|------|----------|
+| **Python** (3.10 or higher) | Runs your code | [python.org/downloads](https://www.python.org/downloads/) |
+| **Google Antigravity IDE** | The app where you write your code | [antigravity.google/download](https://antigravity.google/download) |
+
+## Set Up Your Computer
+
+1. **Install Python.** On Windows, select **Add python.exe to PATH** during installation.
+2. **Install Antigravity IDE.** On the download page, find **Antigravity IDE**, select the **Standalone IDE** tab, and choose the installer for your computer. Sign in with a Google account.
+3. **Create a course folder**, such as `MLBA_Course`. In Antigravity IDE, choose **File → Open Folder** and select it.
+4. **Install the packages.** Choose **View → Terminal**, and run this command (use `python3` instead of `python` on macOS):
+
+```
+python -m pip install numpy pandas matplotlib seaborn scikit-learn joblib openpyxl
+```
+
+## Run the Examples
+
+1. Create a new `.py` file in your course folder, such as `session_1_1.py`, and type the example code.
+2. Save the file, and run it in the terminal with `python session_1_1.py` (`python3 session_1_1.py` on macOS).
+3. If a chart opens in a new window, close the window to let the program continue.
+4. Complete the Student Task, and then answer the Evaluation Questions.
+
+Examples within a session build on each other. If you see an error such as `NameError: name 'pd' is not defined`, add the import lines and the data from the earlier examples to the top of your file.
+
+You may ask the AI agent in Antigravity IDE to explain code and errors. Write the first version yourself, check every suggestion, and do not share personal or confidential data.
+
+---
+
 # Module 1: Python Programming Fundamentals {#sec-module1}
 
 > **Cooking analogy:** Think of Python as your **kitchen**. Raw data is your
@@ -51,7 +85,7 @@ Python is one of the most popular programming languages for data analysis and
 machine learning. It reads almost like plain English, which makes it an excellent
 first language for business students.
 
-## Section 1.1 — Python Basics and Conditional Statements {#sec-11}
+## Session 1.1: Python Basics and Conditional Statements {#sec-11}
 
 ::: {.callout-note icon=false}
 ## Objectives
@@ -223,7 +257,7 @@ purchase_amount = 350   # change this value to test
 
 ---
 
-## Section 1.2 — Loops in Python {#sec-12}
+## Session 1.2: Loops in Python {#sec-12}
 
 ::: {.callout-note icon=false}
 ## Objectives
@@ -405,7 +439,7 @@ daily_visitors = [1_250, 980, 1_430, 2_100, 1_890, 760, 430,
 
 ---
 
-## Section 1.3 — Lists, Dictionaries, and Tuples {#sec-13}
+## Session 1.3: Lists, Dictionaries, and Tuples {#sec-13}
 
 ::: {.callout-note icon=false}
 ## Objectives
@@ -630,7 +664,7 @@ customers = [
 
 ---
 
-## Section 1.4 — Introduction to NumPy and Pandas {#sec-14}
+## Session 1.4: Introduction to NumPy and Pandas {#sec-14}
 
 ::: {.callout-note icon=false}
 ## Objectives
@@ -824,7 +858,7 @@ Before building any model, you must understand your data. EDA is the process of
 examining datasets to summarise their main characteristics, spot problems, and
 uncover patterns.
 
-## Section 2.1 — Handling Missing Data {#sec-21}
+## Session 2.1: Handling Missing Data {#sec-21}
 
 ::: {.callout-note icon=false}
 ## Objectives
@@ -860,7 +894,7 @@ data = {
     "Income"      : np.where(np.random.rand(n) < 0.12, np.nan,
                              np.random.normal(65_000, 20_000, n).round(-2)),
     "Purchases"   : np.random.randint(1, 50, n),
-    "Segment"     : np.where(np.random.rand(n) < 0.05, np.nan,
+    "Segment"     : np.where(np.random.rand(n) < 0.05, None,
                              np.random.choice(["Bronze","Silver","Gold"], n)),
 }
 
@@ -945,7 +979,7 @@ np.random.seed(7)
 m = 150
 df_sales = pd.DataFrame({
     "OrderID"    : range(5001, 5001 + m),
-    "Region"     : np.where(np.random.rand(m) < 0.06, np.nan,
+    "Region"     : np.where(np.random.rand(m) < 0.06, None,
                             np.random.choice(["North","South","East","West"], m)),
     "Sales"      : np.where(np.random.rand(m) < 0.10, np.nan,
                             np.random.uniform(500, 50_000, m).round(2)),
@@ -993,7 +1027,7 @@ df_sales = pd.DataFrame({
 
 ---
 
-## Section 2.2 — Scaling and Normalising Data {#sec-22}
+## Session 2.2: Scaling and Normalizing Data {#sec-22}
 
 ::: {.callout-note icon=false}
 ## Objectives
@@ -1156,7 +1190,7 @@ Using the `df_emp` dataset from above:
 
 ---
 
-## Section 2.3 — Identifying Key Features {#sec-23}
+## Session 2.3: Identifying Key Features {#sec-23}
 
 ::: {.callout-note icon=false}
 ## Objectives
@@ -1320,7 +1354,7 @@ Using `df_cust`:
 
 ---
 
-## Section 2.4 — Data Visualisation for EDA {#sec-24}
+## Session 2.4: Data Visualization for EDA {#sec-24}
 
 ::: {.callout-note icon=false}
 ## Objectives
@@ -1488,7 +1522,7 @@ Using `df_retail`:
 Machine learning (ML) enables computers to learn patterns from data and make
 predictions without being explicitly programmed for every case.
 
-## Section 3.1 — ML Concepts and Workflow {#sec-31}
+## Session 3.1: Machine Learning Concepts and Workflow {#sec-31}
 
 ::: {.callout-note icon=false}
 ## Objectives
@@ -1581,6 +1615,82 @@ X_test_sc  = scaler.transform(X_test)        # transform test using train stats
 > **Critical rule:** Always fit the scaler on **training data only**, then apply
 > it to both train and test sets. Fitting on test data would cause *data leakage*.
 
+### Comparing Approved and Denied Applicants
+
+Charts help you see which features may separate the two groups before you train a model. This small sample has only five applicants, so use it to learn the charts, not to draw conclusions.
+
+```{python}
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Sample data
+data = {
+    "Income": [64900.0, 52200.0, 68000.0, 85500.0, 50300.0],
+    "Loan_Amount": [32600.0, 15800.0, 33700.0, 38600.0, 29100.0],
+    "Credit_Score": [672, 546, 640, 617, 776],
+    "Age": [60, 60, 56, 22, 45],
+    "Employment_Yrs": [12, 21, 20, 26, 22],
+    "Approved": [1, 0, 0, 0, 1]
+}
+
+df_sample = pd.DataFrame(data)
+
+# Split groups
+approved = df_sample[df_sample["Approved"] == 1]
+not_approved = df_sample[df_sample["Approved"] == 0]
+
+features = ["Income", "Loan_Amount", "Credit_Score", "Age", "Employment_Yrs"]
+
+# -----------------------------
+# 1. Boxplots by approval status
+# -----------------------------
+fig, axes = plt.subplots(1, len(features), figsize=(18, 4))
+
+for i, col in enumerate(features):
+    axes[i].boxplot(
+        [not_approved[col], approved[col]],
+        tick_labels=["Not Approved", "Approved"]
+    )
+    axes[i].set_title(col)
+    axes[i].tick_params(axis='x', rotation=20)
+
+plt.tight_layout()
+plt.show()
+
+# -----------------------------
+# 2. Mean comparison bar chart
+# -----------------------------
+mean_by_group = df_sample.groupby("Approved")[features].mean().T
+mean_by_group.columns = ["Not Approved", "Approved"]
+
+mean_by_group.plot(kind="bar", figsize=(10, 5))
+plt.title("Average Characteristics by Approval Status")
+plt.ylabel("Average Value")
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.show()
+
+# -----------------------------
+# 3. Scatter plot
+# -----------------------------
+plt.figure(figsize=(7, 5))
+
+for label, group in df_sample.groupby("Approved"):
+    plt.scatter(
+        group["Income"],
+        group["Loan_Amount"],
+        label=f"Approved={label}",
+        s=100
+    )
+
+plt.xlabel("Income")
+plt.ylabel("Loan Amount")
+plt.title("Income vs Loan Amount by Approval Status")
+plt.legend()
+plt.tight_layout()
+plt.show()
+```
+
 ### Evaluating Model Performance
 
 ```{python}
@@ -1655,7 +1765,7 @@ Using the `df_loan` dataset:
 
 ---
 
-## Section 3.2 — Simple Regression Models {#sec-32}
+## Session 3.2: Simple Regression Models {#sec-32}
 
 ::: {.callout-note icon=false}
 ## Objectives
@@ -1830,7 +1940,7 @@ to achieve a target **sales volume**.
 
 ---
 
-## Section 3.3 — Simple Classification Models {#sec-33}
+## Session 3.3: Simple Classification Models {#sec-33}
 
 ::: {.callout-note icon=false}
 ## Objectives
@@ -1962,7 +2072,7 @@ print(metrics_df.round(3))
 
 A bank wants to classify loan applications as **Approved** or **Denied**.
 
-1. Re-use the `df_loan` dataset from Section 3.1.
+1. Re-use the `df_loan` dataset from Session 3.1.
 2. Train both a `LogisticRegression` and a `KNeighborsClassifier` (k=5).
 3. Compare Accuracy, Precision, Recall, and F1-Score for both models.
 4. Plot confusion matrices for both models side by side.
@@ -1970,7 +2080,7 @@ A bank wants to classify loan applications as **Approved** or **Denied**.
 
 ```{python}
 # Your code here
-# Reload df_loan from Section 3.1 if needed
+# Reload df_loan from Session 3.1 if needed
 ```
 
 ---
@@ -2009,7 +2119,7 @@ A bank wants to classify loan applications as **Approved** or **Denied**.
 
 ---
 
-## Section 3.4 — Decision Trees and Random Forests {#sec-34}
+## Session 3.4: Decision Trees and Random Forests {#sec-34}
 
 ::: {.callout-note icon=false}
 ## Objectives
@@ -2212,7 +2322,7 @@ print(f"5-Fold CV Accuracy: {cv_scores.mean():.2%} ± {cv_scores.std():.2%}")
 This module connects ML methods to real business problems in three key domains:
 Marketing, Finance, and Operations.
 
-## Section 4.1 — ML in Marketing {#sec-41}
+## Session 4.1: Machine Learning in Marketing {#sec-41}
 
 ::: {.callout-note icon=false}
 ## Objectives
@@ -2398,7 +2508,7 @@ Your marketing manager wants to design targeted email campaigns for different cu
 
 ---
 
-## Section 4.2 — ML in Finance {#sec-42}
+## Session 4.2: Machine Learning in Finance {#sec-42}
 
 ::: {.callout-note icon=false}
 ## Objectives
@@ -2567,7 +2677,7 @@ print(f"Fraud correctly flagged (Recall): {tp/n_fraud:.1%}")
 
 ---
 
-## Section 4.3 — ML in Operations {#sec-43}
+## Session 4.3: Machine Learning in Operations {#sec-43}
 
 ::: {.callout-note icon=false}
 ## Objectives
@@ -2744,7 +2854,7 @@ print(classification_report(y_mte, rf_maint.predict(X_mte),
 
 ---
 
-## Section 4.4 — Building End-to-End ML Solutions {#sec-44}
+## Session 4.4: Building End-to-End Machine Learning Solutions {#sec-44}
 
 ::: {.callout-note icon=false}
 ## Objectives
@@ -2756,7 +2866,7 @@ By the end of this section you will be able to:
 - Identify key indicators for monitoring a deployed model in production.
 :::
 
-> **Cooking analogy:** A model that lives only in a notebook is like a recipe
+> **Cooking analogy:** A model that lives only in one script is like a recipe
 > that never leaves the test kitchen — impressive in private, useless in
 > practice. **Deploying** a model means putting it on the restaurant menu:
 > standardising the process so any cook can follow it (Pipeline), printing the
@@ -2848,7 +2958,7 @@ print(f"Test Accuracy   : {gs.score(X_te, y_te):.2%}")
 > winning recipe card** and pinning it permanently to the kitchen wall. Any
 > cook — today, next month, or two years from now — can pick it up and reproduce
 > the dish exactly. Without saving, all that training effort vanishes the moment
-> you close the notebook.
+> the program ends.
 
 ```{python}
 import joblib
@@ -3010,7 +3120,7 @@ df_messy = pd.DataFrame({
     "product_id" : range(1, 51),
     "price"      : np.where(np.random.rand(50) < 0.10, np.nan,
                              np.random.uniform(10, 500, 50).round(2)),
-    "category"   : np.where(np.random.rand(50) < 0.08, np.nan,
+    "category"   : np.where(np.random.rand(50) < 0.08, None,
                              np.random.choice(["A","B","C","D"], 50)),
     "rating"     : np.where(np.random.rand(50) < 0.12, np.nan,
                              np.random.uniform(1, 5, 50).round(1)),
@@ -3082,7 +3192,3 @@ plt.show()
 2. **Apply to your domain**: Every industry has data — find problems in your area.
 3. **Communicate clearly**: A model you cannot explain to a business audience has limited value.
 4. **Stay ethical**: Understand bias, fairness, and regulatory requirements (GDPR, Equal Credit Opportunity Act).
-
----
-
-[Jupyter Notebooks](https://github.com/thugmba/MLBA)

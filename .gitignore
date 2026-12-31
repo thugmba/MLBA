@@ -1,4 +1,20 @@
-*.py
+# System files and local settings
+*Zone.Identifier
+[Dd]esktop.ini
 .claude/
+.vscode/
 Prompt.md
-desktop.ini
+__pycache__/
+.venv/
+
+# Quarto output (GitHub Actions renders the pages)
+/*_files/
+/.quarto/
+/_site/
+/*.html
+
+# Created when index.qmd is rendered
+/loan_approval_model.pkl
+
+# Official syllabus printouts (kept on this computer only)
+/syllabus/*.pdf
