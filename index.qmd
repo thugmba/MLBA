@@ -1,5 +1,6 @@
 ---
 title: "Machine Learning for Business Analytics"
+subtitle: "Turning Data into Predictions for Business Decisions"
 date: last-modified
 date-format: "MMMM D, YYYY"
 language:
