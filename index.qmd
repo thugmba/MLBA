@@ -1,5 +1,9 @@
 ---
 title: "Machine Learning for Business Analytics"
+date: last-modified
+date-format: "MMMM D, YYYY"
+language:
+  title-block-published: "Last updated"
 format:
   html:
     embed-resources: true
