@@ -1,23 +1,20 @@
 ---
 title: "Machine Learning for Business Analytics"
-date: today
 format:
   html:
     embed-resources: true
     toc: true
     toc-depth: 3
-    toc-title: "Contents"
-    theme: cosmo
-    code-fold: show
-    code-tools: true
-    highlight-style: github
     number-sections: false
-    smooth-scroll: true
+filters:
+  - numbering.lua
+jupyter: python3
 execute:
+  echo: true
+  output: true
   warning: false
   message: false
-  echo: true
-jupyter: python3
+  daemon: 300
 ---
 
 ```{python}
@@ -27,7 +24,8 @@ import warnings
 warnings.filterwarnings("ignore")
 ```
 
----
+
+# Introduction to the Course
 
 > **Cooking analogy:** Think of learning Python like learning to cook. At first
 > the kitchen looks overwhelming — knives, pots, and measuring cups everywhere.
@@ -36,7 +34,6 @@ warnings.filterwarnings("ignore")
 > builds on the previous one. Work through the tasks in every section — hands-on
 > practice is the fastest path to understanding.
 
----
 
 # How to Practice
 
@@ -69,7 +66,6 @@ Examples within a session build on each other. If you see an error such as `Name
 
 You may ask the AI agent in Antigravity IDE to explain code and errors. Write the first version yourself, check every suggestion, and do not share personal or confidential data.
 
----
 
 # Module 1: Python Programming Fundamentals {#sec-module1}
 
@@ -87,17 +83,31 @@ first language for business students.
 
 ## Session 1.1: Python Basics and Conditional Statements {#sec-11}
 
-::: {.callout-note icon=false}
-## Objectives
-By the end of this section you will be able to:
+### Objective
 
 - Declare variables and identify Python data types (str, int, float, bool).
 - Perform arithmetic operations and format output using f-strings.
 - Write conditional logic using `if`, `elif`, and `else` statements.
 - Apply comparison and logical operators to business decision problems.
-:::
 
-### Variables and Data Types
+**Keywords:** variable, data type, arithmetic, f-string, `if` / `elif` / `else`, comparison operator, logical operator
+
+### Key Concepts
+
+#### Comparison Operators
+
+| Operator | Meaning           | Example          |
+|----------|-------------------|------------------|
+| `==`     | Equal to          | `x == 10`        |
+| `!=`     | Not equal to      | `x != 10`        |
+| `>`      | Greater than      | `sales > 1000`   |
+| `<`      | Less than         | `cost < budget`  |
+| `>=`     | Greater or equal  | `age >= 18`      |
+| `<=`     | Less or equal     | `risk <= 0.05`   |
+
+### Python Example Code
+
+#### Variables and Data Types
 
 > **Cooking analogy:** A **variable** is a **labelled kitchen container**. Just
 > as you keep flour in a jar marked *"Flour"* and olive oil in a bottle marked
@@ -128,7 +138,7 @@ print(type(profit_margin))
 print(type(company))
 ```
 
-### Basic Arithmetic
+#### Basic Arithmetic
 
 ```{python}
 price = 250        # unit price in dollars
@@ -152,7 +162,7 @@ print(f"Net Sales   : ${net_sales:,.2f}")
 > directly inside a string using `{variable_name}`. They are the recommended
 > way to format output in modern Python.
 
-### Conditional Statements
+#### Conditional Statements
 
 > **Cooking analogy:** A conditional statement is the chef **checking the dish
 > mid-cook**: *"If the sauce is too thick, add water. Else if it needs more
@@ -186,20 +196,7 @@ else:
     print("Standard account services apply.")
 ```
 
-### Comparison Operators
-
-| Operator | Meaning           | Example          |
-|----------|-------------------|------------------|
-| `==`     | Equal to          | `x == 10`        |
-| `!=`     | Not equal to      | `x != 10`        |
-| `>`      | Greater than      | `sales > 1000`   |
-| `<`      | Less than         | `cost < budget`  |
-| `>=`     | Greater or equal  | `age >= 18`      |
-| `<=`     | Less or equal     | `risk <= 0.05`   |
-
----
-
-### Student Task 1.1
+### Student Task
 
 A retail store applies the following discount policy:
 
@@ -221,53 +218,50 @@ purchase_amount = 350   # change this value to test
 # Write your conditional logic below
 ```
 
----
-
-### Evaluation Questions 1.1
+### Evaluation Questions
 
 1. What is the output of `print(type(3.14))`?
    a) `<class 'int'>`
-   b) `<class 'float'>` (correct)
+   b) `<class 'float'>`
    c) `<class 'str'>`
    d) `<class 'bool'>`
 
 2. Which operator checks whether two values are **equal** in Python?
    a) `=`
    b) `===`
-   c) `==` (correct)
+   c) `==`
    d) `!=`
 
 3. In the code `if x > 10 and y < 5:`, the block executes when:
    a) Either condition is true
-   b) Both conditions are true (correct)
+   b) Both conditions are true
    c) Neither condition is true
    d) Only the first condition is true
 
 4. What does an **f-string** do?
    a) Forces Python to use floating-point arithmetic
    b) Filters a string for special characters
-   c) Embeds variable values inside a string literal (correct)
+   c) Embeds variable values inside a string literal
    d) Formats a file for output
 
 5. What value does `is_profitable = not True` store?
    a) `True`
    b) `None`
    c) `0`
-   d) `False` (correct)
-
----
+   d) `False`
 
 ## Session 1.2: Loops in Python {#sec-12}
 
-::: {.callout-note icon=false}
-## Objectives
-By the end of this section you will be able to:
+### Objective
 
 - Use `for` loops to iterate over lists and numeric ranges.
 - Use `while` loops to repeat actions until a condition is met.
 - Control loop execution with `break` and `continue` statements.
 - Write list comprehensions as a concise alternative to traditional loops.
-:::
+
+**Keywords:** `for` loop, `while` loop, `range()`, `break`, `continue`, list comprehension
+
+### Key Concepts
 
 > **Cooking analogy:** A loop is a **repeated kitchen step**. Imagine a recipe
 > that says *"stir the pot every minute for 10 minutes"* — you do not rewrite
@@ -278,7 +272,9 @@ By the end of this section you will be able to:
 Loops allow you to **repeat actions** without rewriting the same code. This is
 essential when processing large datasets.
 
-### The `for` Loop
+### Python Example Code
+
+#### The `for` Loop
 
 ```{python}
 # Iterate over a list of items
@@ -309,7 +305,7 @@ print(f"Total Sales: ${total:,}")
 print(f"Average Sale: ${total / len(sales_data):,.2f}")
 ```
 
-### The `while` Loop
+#### The `while` Loop
 
 A `while` loop runs **as long as a condition remains True**.
 
@@ -328,7 +324,7 @@ print(f"Investment doubles in {years} years.")
 print(f"Final balance: ${balance:,.2f}")
 ```
 
-### Loop Control: `break` and `continue`
+#### Loop Control: `break` and `continue`
 
 > **Cooking analogy:** `break` is like a chef who **stops the production line**
 > the moment a quality problem is detected — no point processing the rest of the
@@ -358,7 +354,7 @@ for t in transactions:
     print(f"  ${t:,}")
 ```
 
-### List Comprehensions (Compact Loops)
+#### List Comprehensions (Compact Loops)
 
 > **Cooking analogy:** A list comprehension is like a **food processor**. Instead
 > of chopping each vegetable individually with a knife (a regular `for` loop),
@@ -379,9 +375,7 @@ print("Original prices:", prices)
 print("Discounted (10%):", discounted)
 ```
 
----
-
-### Student Task 1.2
+### Student Task
 
 Your company recorded daily website visitors for two weeks:
 
@@ -403,12 +397,10 @@ daily_visitors = [1_250, 980, 1_430, 2_100, 1_890, 760, 430,
                   1_320, 1_050, 1_780, 2_250, 1_970, 810, 510]
 ```
 
----
-
-### Evaluation Questions 1.2
+### Evaluation Questions
 
 1. What does `range(2, 10, 2)` produce?
-   a) `[2, 4, 6, 8]` (correct)
+   a) `[2, 4, 6, 8]`
    b) `[2, 4, 6, 8, 10]`
    c) `[1, 3, 5, 7, 9]`
    d) `[2, 10, 2]`
@@ -417,39 +409,38 @@ daily_visitors = [1_250, 980, 1_430, 2_100, 1_890, 760, 430,
    a) `total = sale`
    b) `total = total - sale`
    c) `total = total * sale`
-   d) `total = total + sale` (correct)
+   d) `total = total + sale`
 
 3. Which statement **immediately exits** a loop?
    a) `exit`
    b) `continue`
-   c) `break` (correct)
+   c) `break`
    d) `stop`
 
 4. A `while` loop is best used when:
    a) You need to iterate over a fixed list
-   b) The number of iterations depends on a condition (correct)
+   b) The number of iterations depends on a condition
    c) You always need exactly 10 iterations
    d) You want to iterate over a dictionary
 
 5. What is the output of `[x**2 for x in range(1, 4)]`?
-   a) `[1, 4, 9]` (correct)
+   a) `[1, 4, 9]`
    b) `[1, 2, 3]`
    c) `[2, 4, 6]`
    d) `[1, 8, 27]`
 
----
-
 ## Session 1.3: Lists, Dictionaries, and Tuples {#sec-13}
 
-::: {.callout-note icon=false}
-## Objectives
-By the end of this section you will be able to:
+### Objective
 
 - Create and manipulate ordered collections using lists.
 - Store and retrieve key-value pairs using dictionaries.
 - Understand when to use tuples for fixed, immutable data.
 - Combine data structures to represent real-world business records.
-:::
+
+**Keywords:** list, dictionary, tuple, key-value pair, index, nested structure
+
+### Key Concepts
 
 > **Cooking analogy:** Before cooking a complex meal, a professional kitchen
 > organises its ingredients using different types of storage. An **ingredient
@@ -461,7 +452,9 @@ By the end of this section you will be able to:
 Python's built-in data structures let you organise and manipulate collections
 of data — a critical skill before working with datasets.
 
-### Lists
+### Python Example Code
+
+#### Lists
 
 A **list** is an ordered, mutable (changeable) sequence — like a **shopping
 list** you can add items to, cross things off, or rearrange at any time.
@@ -495,7 +488,7 @@ scores_sorted = sorted(scores, reverse=True)   # high to low
 print("Ranked scores:", scores_sorted)
 ```
 
-### Dictionaries
+#### Dictionaries
 
 A **dictionary** maps **keys** to **values** — think of it as a **recipe card**
 where each ingredient (key) is paired with its exact quantity (value). You look
@@ -541,7 +534,7 @@ for product, qty in product_inventory.items():
     print(f"  {product:<12}: {qty:>4} units  [{status}]")
 ```
 
-### Tuples
+#### Tuples
 
 A **tuple** is like a list but **immutable** (cannot be changed after creation)
 — think of it as a **printed menu**: once it comes back from the printer, the
@@ -576,7 +569,7 @@ for date, ref, amount in transactions:
     print(f"{date:<12} {ref:<18} ${amount:>9,}")
 ```
 
-### Nested Structures
+#### Nested Structures
 
 ```{python}
 # A list of dictionaries — mimics a simple database table
@@ -594,9 +587,7 @@ avg_sales_salary = sum(e["salary"] for e in sales_team) / len(sales_team)
 print(f"Average Sales Salary: ${avg_sales_salary:,.2f}")
 ```
 
----
-
-### Student Task 1.3
+### Student Task
 
 You are given the following customer data as a list of dictionaries:
 
@@ -628,53 +619,50 @@ customers = [
 ]
 ```
 
----
-
-### Evaluation Questions 1.3
+### Evaluation Questions
 
 1. What is the index of the **first** element in a Python list?
    a) `1`
    b) `-1`
-   c) `0` (correct)
+   c) `0`
    d) `None`
 
 2. Which method adds an item to the **end** of a list?
    a) `insert()`
-   b) `append()` (correct)
+   b) `append()`
    c) `add()`
    d) `push()`
 
 3. What distinguishes a tuple from a list?
    a) Tuples use curly braces
    b) Tuples are faster to print
-   c) Tuples cannot be changed after creation (correct)
+   c) Tuples cannot be changed after creation
    d) Tuples can only hold numbers
 
 4. How do you access the value for key `"salary"` in a dictionary `emp`?
    a) `emp.salary`
-   b) `emp["salary"]` (correct)
+   b) `emp["salary"]`
    c) `emp{salary}`
    d) `emp->salary`
 
 5. Which expression creates a list of even numbers from 2 to 10?
    a) `[x for x in range(1, 10) if x % 2 != 0]`
-   b) `[x for x in range(2, 11, 2)]` (correct)
+   b) `[x for x in range(2, 11, 2)]`
    c) `[x for x in range(0, 10)]`
    d) `[x for x in range(2, 10, 3)]`
 
----
-
 ## Session 1.4: Introduction to NumPy and Pandas {#sec-14}
 
-::: {.callout-note icon=false}
-## Objectives
-By the end of this section you will be able to:
+### Objective
 
 - Create NumPy arrays and perform fast element-wise numerical operations.
 - Build and inspect Pandas DataFrames from dictionaries and files.
 - Filter, sort, and aggregate tabular data.
 - Read data from CSV and Excel files into a DataFrame.
-:::
+
+**Keywords:** NumPy array, DataFrame, Series, filtering, sorting, `groupby()`, `read_csv()`
+
+### Key Concepts
 
 > **Cooking analogy:** If Python is your kitchen, **NumPy** is your set of
 > **precision measuring cups** — they handle large quantities of numbers with
@@ -687,7 +675,9 @@ By the end of this section you will be able to:
 Python. NumPy provides fast numerical arrays; Pandas provides spreadsheet-like
 tables called DataFrames.
 
-### NumPy Basics
+### Python Example Code
+
+#### NumPy Basics
 
 ```{python}
 import numpy as np
@@ -718,7 +708,7 @@ print("Annual totals per product:", sales_matrix.sum(axis=1))
 print("Quarterly totals:         ", sales_matrix.sum(axis=0))
 ```
 
-### Pandas Basics
+#### Pandas Basics
 
 ```{python}
 import pandas as pd
@@ -778,7 +768,7 @@ print("\nCategory Summary:")
 print(category_summary)
 ```
 
-### Reading Data from Files
+#### Reading Data from Files
 
 In practice, data arrives as CSV files or Excel spreadsheets.
 
@@ -794,9 +784,7 @@ df_sales = pd.read_excel("sales_data.xlsx", sheet_name="Q1")
 df_sales.head()
 ```
 
----
-
-### Student Task 1.4
+### Student Task
 
 Create a Pandas DataFrame representing **five employees** with the following
 columns: `Name`, `Department`, `Years_Experience`, `Salary`.
@@ -816,41 +804,37 @@ import pandas as pd
 # Create your employee DataFrame here
 ```
 
----
-
-### Evaluation Questions 1.4
+### Evaluation Questions
 
 1. Which NumPy method calculates the **mean** of an array?
    a) `np.total()`
-   b) `np.mean()` (correct)
+   b) `np.mean()`
    c) `np.avg()`
    d) `np.center()`
 
 2. What does `df.shape` return for a DataFrame with 100 rows and 5 columns?
    a) `[100, 5]`
    b) `100 x 5`
-   c) `(100, 5)` (correct)
+   c) `(100, 5)`
    d) `(5, 100)`
 
 3. Which method shows the **first 5 rows** of a DataFrame?
    a) `df.top()`
    b) `df.first()`
    c) `df.show()`
-   d) `df.head()` (correct)
+   d) `df.head()`
 
 4. `df[df["Sales"] > 10000]` is an example of:
    a) Sorting a DataFrame
-   b) Filtering rows based on a condition (correct)
+   b) Filtering rows based on a condition
    c) Deleting rows with values over 10,000
    d) Replacing values over 10,000
 
 5. What does `df.groupby("Region").agg({"Sales": "sum"})` produce?
    a) Individual rows where Region equals "Sales"
-   b) Total sales for each region (correct)
+   b) Total sales for each region
    c) Average sales across all regions
    d) A sorted list of regions
-
----
 
 # Module 2: Exploratory Data Analysis (EDA) {#sec-module2}
 
@@ -860,15 +844,16 @@ uncover patterns.
 
 ## Session 2.1: Handling Missing Data {#sec-21}
 
-::: {.callout-note icon=false}
-## Objectives
-By the end of this section you will be able to:
+### Objective
 
 - Detect and quantify missing values in a dataset.
 - Choose an appropriate imputation strategy for numeric and categorical columns.
 - Apply `fillna()` and `dropna()` to produce a clean dataset.
 - Assess the potential impact of missing data on model quality.
-:::
+
+**Keywords:** missing value, imputation, median, mode, `isnull()`, `fillna()`, `dropna()`
+
+### Key Concepts
 
 > **Cooking analogy:** Imagine receiving a grocery delivery where several items
 > are missing — no eggs, no butter. You have a choice: send the whole delivery
@@ -878,6 +863,8 @@ By the end of this section you will be able to:
 
 Real-world business data is almost always incomplete. Learning how to detect
 and handle missing values is a fundamental skill.
+
+### Python Example Code
 
 ```{python}
 import pandas as pd
@@ -903,7 +890,7 @@ print("Dataset shape:", df.shape)
 print(df.head())
 ```
 
-### Detecting Missing Values
+#### Detecting Missing Values
 
 ```{python}
 # Count missing values per column
@@ -930,7 +917,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Strategies for Handling Missing Data
+#### Strategies for Handling Missing Data
 
 | Strategy | When to Use |
 |---|---|
@@ -962,9 +949,7 @@ df_dropped = df.dropna()
 print(f"Rows before: {len(df)}, after dropping NAs: {len(df_dropped)}")
 ```
 
----
-
-### Student Task 2.1
+### Student Task
 
 Run the cell below to create a sales dataset with missing values. Then:
 
@@ -991,53 +976,50 @@ df_sales = pd.DataFrame({
 # Your cleaning code here
 ```
 
----
-
-### Evaluation Questions 2.1
+### Evaluation Questions
 
 1. Which method returns a Boolean DataFrame showing where values are missing?
    a) `df.missing()`
-   b) `df.isna()` (correct)
+   b) `df.isna()`
    c) `df.nullcheck()`
    d) `df.find_nan()`
 
 2. When is replacing missing values with the **median** preferred over the mean?
    a) When there are no outliers
    b) When the data is perfectly symmetric
-   c) When outliers are present in the column (correct)
+   c) When outliers are present in the column
    d) When the column contains text
 
 3. Filling missing values using values from the previous row is called:
    a) Backward fill
    b) Mean imputation
-   c) Forward fill (correct)
+   c) Forward fill
    d) Random imputation
 
 4. If 40% of values in a column are missing, which action is most appropriate?
    a) Fill with the mean — always safe
    b) Drop all rows with missing values
-   c) Investigate why data is missing and consider dropping the column (correct)
+   c) Investigate why data is missing and consider dropping the column
    d) Replace with zero
 
 5. `df.dropna()` removes:
    a) Columns with missing values
    b) Only rows where all values are NaN
-   c) Any row that contains at least one missing value (correct)
+   c) Any row that contains at least one missing value
    d) Zero values
-
----
 
 ## Session 2.2: Scaling and Normalizing Data {#sec-22}
 
-::: {.callout-note icon=false}
-## Objectives
-By the end of this section you will be able to:
+### Objective
 
 - Explain why feature scaling is necessary for many ML algorithms.
 - Apply Min-Max normalisation to rescale features to the [0, 1] range.
 - Apply Standardisation (Z-score) to centre features with unit variance.
 - Select the appropriate scaling method for a given algorithm.
-:::
+
+**Keywords:** feature scaling, Min-Max normalisation, standardisation, Z-score, `MinMaxScaler`, `StandardScaler`
+
+### Key Concepts
 
 > **Cooking analogy:** Imagine a recipe that mixes salt (measured in grams) with
 > water (measured in litres). If you feed both raw numbers into a calculation,
@@ -1048,6 +1030,8 @@ By the end of this section you will be able to:
 Machine learning algorithms are sensitive to the **scale** of your features.
 A salary column (range: 30,000–200,000) would dominate an age column (range: 20–65)
 unless we rescale them.
+
+### Python Example Code
 
 ```{python}
 import pandas as pd
@@ -1069,7 +1053,7 @@ print("Raw data statistics:")
 print(df_emp.describe().round(2))
 ```
 
-### Min-Max Normalisation
+#### Min-Max Normalisation
 
 Scales every value to the range [0, 1].
 
@@ -1086,7 +1070,7 @@ print("After Min-Max Scaling:")
 print(df_minmax.describe().round(3))
 ```
 
-### Standardisation (Z-score Scaling)
+#### Standardisation (Z-score Scaling)
 
 Centres data at mean = 0 with standard deviation = 1.
 
@@ -1103,7 +1087,7 @@ print("After Standardisation:")
 print(df_std.describe().round(3))
 ```
 
-### Comparing Distributions
+#### Comparing Distributions
 
 ```{python}
 fig, axes = plt.subplots(1, 3, figsize=(14, 4))
@@ -1131,7 +1115,7 @@ plt.show()
 > **Key insight:** Scaling changes the *range* of values but **not the shape**
 > of the distribution.
 
-### When to Use Which?
+#### When to Use Which?
 
 | Method | Use When |
 |---|---|
@@ -1139,9 +1123,7 @@ plt.show()
 | **Standardisation** | Algorithm assumes normality (e.g., logistic regression, SVM) |
 | **No scaling** | Tree-based models (Decision Trees, Random Forests) |
 
----
-
-### Student Task 2.2
+### Student Task
 
 Using the `df_emp` dataset from above:
 
@@ -1154,53 +1136,50 @@ Using the `df_emp` dataset from above:
 # Your code here — use df_emp from the section above
 ```
 
----
-
-### Evaluation Questions 2.2
+### Evaluation Questions
 
 1. After Min-Max scaling, what is the range of values?
    a) −1 to 1
    b) 0 to 100
-   c) 0 to 1 (correct)
+   c) 0 to 1
    d) −3 to 3
 
 2. After Standardisation, what is the approximate **mean** of each feature?
    a) 1
    b) 0.5
-   c) 0 (correct)
+   c) 0
    d) It depends on the data
 
 3. Which type of model generally does **NOT** require feature scaling?
    a) Logistic Regression
    b) Support Vector Machine
    c) K-Nearest Neighbours
-   d) Decision Tree (correct)
+   d) Decision Tree
 
 4. What is the formula for a z-score?
    a) $(x - x_{min}) / (x_{max} - x_{min})$
-   b) $(x - \mu) / \sigma$ (correct)
+   b) $(x - \mu) / \sigma$
    c) $x / x_{max}$
    d) $(x - \sigma) / \mu$
 
 5. Which `sklearn` class is used for Standardisation?
    a) `MinMaxScaler`
    b) `Normalizer`
-   c) `StandardScaler` (correct)
+   c) `StandardScaler`
    d) `RobustScaler`
-
----
 
 ## Session 2.3: Identifying Key Features {#sec-23}
 
-::: {.callout-note icon=false}
-## Objectives
-By the end of this section you will be able to:
+### Objective
 
 - Compute and interpret a correlation matrix.
 - Identify low-variance features that carry little predictive information.
 - Use Random Forest feature importance to rank predictor variables.
 - Select a focused subset of features to simplify and improve a model.
-:::
+
+**Keywords:** correlation matrix, variance, feature importance, feature selection, Random Forest
+
+### Key Concepts
 
 > **Cooking analogy:** Not every ingredient in your pantry belongs in tonight's
 > dish. A skilled chef selects only the ingredients that meaningfully contribute
@@ -1211,6 +1190,8 @@ By the end of this section you will be able to:
 **Feature selection** identifies which variables (features) are most important
 for predicting an outcome. Fewer, more relevant features produce faster,
 more interpretable models.
+
+### Python Example Code
 
 ```{python}
 import pandas as pd
@@ -1241,7 +1222,7 @@ print("Dataset shape:", df_cust.shape)
 print("Churn rate: {:.1%}".format(df_cust["Churned"].mean()))
 ```
 
-### Correlation Analysis
+#### Correlation Analysis
 
 ```{python}
 corr_matrix = df_cust.corr()
@@ -1263,7 +1244,7 @@ print("Correlation with Churn (sorted by strength):")
 print(target_corr.round(3).to_string())
 ```
 
-### Variance Analysis
+#### Variance Analysis
 
 Features with near-zero variance carry little information.
 
@@ -1273,7 +1254,7 @@ print("Feature Variance:")
 print(feature_variance.round(2).to_string())
 ```
 
-### Feature Importance via Random Forest
+#### Feature Importance via Random Forest
 
 ```{python}
 from sklearn.ensemble import RandomForestClassifier
@@ -1303,9 +1284,7 @@ print("Top 3 most important features:")
 print(importance_df.head(3).to_string(index=False))
 ```
 
----
-
-### Student Task 2.3
+### Student Task
 
 Using `df_cust`:
 
@@ -1318,53 +1297,50 @@ Using `df_cust`:
 # Your code here
 ```
 
----
-
-### Evaluation Questions 2.3
+### Evaluation Questions
 
 1. A correlation of −0.75 between two variables indicates:
    a) No relationship
    b) A weak positive relationship
    c) A strong positive relationship
-   d) A strong negative relationship (correct)
+   d) A strong negative relationship
 
 2. Feature importance from a Random Forest measures:
    a) How large a feature's values are
-   b) How much each feature reduces prediction error (correct)
+   b) How much each feature reduces prediction error
    c) The correlation between a feature and the target
    d) The number of unique values in a feature
 
 3. A feature with near-zero variance should likely be:
    a) Normalised before use
    b) Kept as the primary predictor
-   c) Removed — it carries little information (correct)
+   c) Removed — it carries little information
    d) Multiplied by the target variable
 
 4. Why is feature selection important in business ML models?
    a) It always improves accuracy significantly
-   b) It reduces model complexity and improves interpretability (correct)
+   b) It reduces model complexity and improves interpretability
    c) It automatically handles missing values
    d) It is required by all ML algorithms
 
 5. Which seaborn function creates a correlation heatmap?
    a) `sns.corrplot()`
    b) `sns.matrix()`
-   c) `sns.heatmap()` (correct)
+   c) `sns.heatmap()`
    d) `sns.pairplot()`
-
----
 
 ## Session 2.4: Data Visualization for EDA {#sec-24}
 
-::: {.callout-note icon=false}
-## Objectives
-By the end of this section you will be able to:
+### Objective
 
 - Create histograms and density curves to explore variable distributions.
 - Use box plots to compare groups and identify outliers.
 - Build scatter plots to reveal relationships between two variables.
 - Construct bar charts to compare categorical aggregates.
-:::
+
+**Keywords:** histogram, box plot, scatter plot, bar chart, pair plot, outlier, distribution
+
+### Key Concepts
 
 > **Cooking analogy:** Before serving a dish you **taste it and check the
 > presentation** — you look at the colour, texture, and balance before it reaches
@@ -1376,6 +1352,8 @@ By the end of this section you will be able to:
 
 Visualisation transforms numbers into insights. We use **Matplotlib** for
 fine-grained control and **Seaborn** for attractive statistical charts.
+
+### Python Example Code
 
 ```{python}
 import pandas as pd
@@ -1397,7 +1375,7 @@ df_retail = pd.DataFrame({
 })
 ```
 
-### Histograms — Understand Distributions
+#### Histograms — Understand Distributions
 
 ```{python}
 fig, axes = plt.subplots(1, 2, figsize=(12, 4))
@@ -1416,7 +1394,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Box Plots — Spot Outliers and Compare Groups
+#### Box Plots — Spot Outliers and Compare Groups
 
 ```{python}
 fig, ax = plt.subplots(figsize=(9, 5))
@@ -1428,7 +1406,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Scatter Plots — Explore Relationships
+#### Scatter Plots — Explore Relationships
 
 ```{python}
 fig, ax = plt.subplots(figsize=(8, 5))
@@ -1441,7 +1419,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Bar Charts — Compare Aggregates
+#### Bar Charts — Compare Aggregates
 
 ```{python}
 category_sales = df_retail.groupby("Category")["Sales"].sum().sort_values(ascending=False)
@@ -1456,7 +1434,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Pair Plot — Multi-feature Overview
+#### Pair Plot — Multi-feature Overview
 
 ```{python}
 #| fig-height: 6
@@ -1466,9 +1444,7 @@ plt.suptitle("Pair Plot — Retail Dataset", y=1.01, fontsize=13)
 plt.show()
 ```
 
----
-
-### Student Task 2.4
+### Student Task
 
 Using `df_retail`:
 
@@ -1481,41 +1457,37 @@ Using `df_retail`:
 # Your code here
 ```
 
----
-
-### Evaluation Questions 2.4
+### Evaluation Questions
 
 1. Which chart type best shows the distribution of a single continuous variable?
    a) Bar chart
    b) Scatter plot
-   c) Histogram (correct)
+   c) Histogram
    d) Pie chart
 
 2. Box plots are especially useful for:
    a) Showing time-series trends
    b) Comparing category proportions
-   c) Identifying outliers and comparing group distributions (correct)
+   c) Identifying outliers and comparing group distributions
    d) Displaying correlation coefficients
 
 3. In a scatter plot, what does a positive slope indicate?
    a) As x increases, y decreases
-   b) As x increases, y increases (correct)
+   b) As x increases, y increases
    c) There is no relationship between x and y
    d) Both variables have the same scale
 
 4. What does the `kde=True` argument add to `sns.histplot()`?
    a) A key-density encryption layer
-   b) A smooth probability density curve overlaid on the histogram (correct)
+   b) A smooth probability density curve overlaid on the histogram
    c) An interactive zooming feature
    d) K-means clustering
 
 5. `df.groupby("Category")["Sales"].mean()` returns:
    a) A single overall average
-   b) The average sales for each category (correct)
+   b) The average sales for each category
    c) The total sales per category
    d) The median sales for all rows
-
----
 
 # Module 3: Introduction to Machine Learning {#sec-module3}
 
@@ -1524,17 +1496,18 @@ predictions without being explicitly programmed for every case.
 
 ## Session 3.1: Machine Learning Concepts and Workflow {#sec-31}
 
-::: {.callout-note icon=false}
-## Objectives
-By the end of this section you will be able to:
+### Objective
 
 - Distinguish between supervised, unsupervised, and reinforcement learning.
 - Execute the standard ML workflow: load, split, scale, train, and evaluate.
 - Perform a correct train/test split and avoid data leakage.
 - Explain the bias-variance trade-off and its impact on model selection.
-:::
 
-### What is Machine Learning?
+**Keywords:** supervised learning, unsupervised learning, train/test split, data leakage, overfitting, bias-variance trade-off
+
+### Key Concepts
+
+#### What is Machine Learning?
 
 > **Cooking analogy:** Machine learning is like **training a chef using a
 > cookbook with thousands of annotated dishes**. The chef studies the patterns —
@@ -1553,7 +1526,9 @@ Raw Data        ──►  ML Algorithm      ──►  Trained Model    ──�
 | **Unsupervised** | Find hidden patterns | Customer segmentation |
 | **Reinforcement** | Learn through reward/penalty | Dynamic pricing engines |
 
-### The ML Workflow
+### Python Example Code
+
+#### The ML Workflow
 
 ```{python}
 # Step 1 — Load and inspect data
@@ -1615,7 +1590,7 @@ X_test_sc  = scaler.transform(X_test)        # transform test using train stats
 > **Critical rule:** Always fit the scaler on **training data only**, then apply
 > it to both train and test sets. Fitting on test data would cause *data leakage*.
 
-### Comparing Approved and Denied Applicants
+#### Comparing Approved and Denied Applicants
 
 Charts help you see which features may separate the two groups before you train a model. This small sample has only five applicants, so use it to learn the charts, not to draw conclusions.
 
@@ -1691,7 +1666,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Evaluating Model Performance
+#### Evaluating Model Performance
 
 ```{python}
 import matplotlib.pyplot as plt
@@ -1713,9 +1688,7 @@ plt.tight_layout()
 plt.show()
 ```
 
----
-
-### Student Task 3.1
+### Student Task
 
 Using the `df_loan` dataset:
 
@@ -1729,53 +1702,50 @@ Using the `df_loan` dataset:
 # Your code here
 ```
 
----
-
-### Evaluation Questions 3.1
+### Evaluation Questions
 
 1. Which step must come **before** fitting a scaler?
    a) Testing the model
-   b) Splitting data into train and test sets (correct)
+   b) Splitting data into train and test sets
    c) Removing the target column from training data
    d) Encoding categorical variables
 
 2. Data leakage occurs when:
    a) You use too few training examples
-   b) Test set information influences model training (correct)
+   b) Test set information influences model training
    c) You apply too many scaling methods
    d) Your model has too many layers
 
 3. The `test_size=0.2` argument means:
    a) 20 rows are used for testing
-   b) 20 % of the data is held out for testing (correct)
+   b) 20 % of the data is held out for testing
    c) Testing runs 20 times
    d) 2 features are selected for testing
 
 4. In supervised learning, the **label** or **target** variable is:
    a) Any continuous feature
-   b) The variable you are trying to predict (correct)
+   b) The variable you are trying to predict
    c) A feature you must remove before training
    d) The first column of the DataFrame
 
 5. The bias-variance trade-off describes the balance between:
    a) Speed and accuracy
-   b) Overfitting (high variance) and underfitting (high bias) (correct)
+   b) Overfitting (high variance) and underfitting (high bias)
    c) Training data size and test data size
    d) Number of features and number of rows
 
----
-
 ## Session 3.2: Simple Regression Models {#sec-32}
 
-::: {.callout-note icon=false}
-## Objectives
-By the end of this section you will be able to:
+### Objective
 
 - Train a Linear Regression model to predict a continuous numerical outcome.
 - Evaluate regression performance using MAE, RMSE, and R².
 - Interpret regression coefficients in a business context.
 - Visualise actual versus predicted values to assess model fit.
-:::
+
+**Keywords:** Linear Regression, coefficient, MAE, RMSE, R², actual versus predicted
+
+### Key Concepts
 
 > **Cooking analogy:** Regression is like **reverse-engineering a recipe to hit
 > a target flavour score**. You adjust ingredient quantities (feature values) and
@@ -1786,7 +1756,9 @@ By the end of this section you will be able to:
 **Regression** predicts a **continuous** numerical outcome (e.g., revenue,
 house price, demand).
 
-### Linear Regression
+### Python Example Code
+
+#### Linear Regression
 
 $$\hat{y} = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \ldots + \beta_n x_n$$
 
@@ -1880,7 +1852,7 @@ print(coef_df.to_string(index=False))
 print("\nInterpretation: larger absolute value = stronger influence on price.")
 ```
 
-### Interpreting Regression Metrics
+#### Interpreting Regression Metrics
 
 | Metric | Formula | Interpretation |
 |---|---|---|
@@ -1888,9 +1860,7 @@ print("\nInterpretation: larger absolute value = stronger influence on price.")
 | **RMSE** | √mean((actual−predicted)²) | Penalises large errors more |
 | **R²** | 1 − SS_res/SS_tot | 0 = no fit; 1 = perfect fit |
 
----
-
-### Student Task 3.2
+### Student Task
 
 A marketing team wants to predict next month's **advertising spend** required
 to achieve a target **sales volume**.
@@ -1904,53 +1874,50 @@ to achieve a target **sales volume**.
 # Your code here
 ```
 
----
-
-### Evaluation Questions 3.2
+### Evaluation Questions
 
 1. R² = 0.85 means the model explains what percentage of variance in the target?
    a) 15 %
-   b) 85 % (correct)
+   b) 85 %
    c) 8.5 %
    d) 0.85 %
 
 2. Which metric is most sensitive to large prediction errors?
    a) MAE
    b) R²
-   c) RMSE (correct)
+   c) RMSE
    d) Accuracy
 
 3. Linear regression assumes the relationship between features and target is:
    a) Exponential
-   b) Linear (correct)
+   b) Linear
    c) Circular
    d) Random
 
 4. `model.coef_` returns:
    a) The model's accuracy score
    b) The number of training iterations
-   c) The learned weights for each feature (correct)
+   c) The learned weights for each feature
    d) The predicted values
 
 5. If a regression coefficient for `Ad_Budget` is positive, it means:
    a) Higher ad spend predicts lower sales
-   b) Higher ad spend predicts higher sales (correct)
+   b) Higher ad spend predicts higher sales
    c) Ad budget is unrelated to sales
    d) Ad budget should be removed from the model
 
----
-
 ## Session 3.3: Simple Classification Models {#sec-33}
 
-::: {.callout-note icon=false}
-## Objectives
-By the end of this section you will be able to:
+### Objective
 
 - Train Logistic Regression and K-Nearest Neighbours classifiers.
 - Read and interpret a confusion matrix.
 - Calculate Accuracy, Precision, Recall, and F1-Score.
 - Select the most relevant metric based on the business problem.
-:::
+
+**Keywords:** Logistic Regression, K-Nearest Neighbours, confusion matrix, accuracy, precision, recall, F1-Score
+
+### Key Concepts
 
 > **Cooking analogy:** Classification is like a **quality-control chef** at the
 > end of a production line who examines each dish and stamps it *Pass* or *Fail*
@@ -1960,7 +1927,9 @@ By the end of this section you will be able to:
 
 **Classification** predicts a **category** (e.g., yes/no, tier A/B/C, fraud/not fraud).
 
-### Logistic Regression
+### Python Example Code
+
+#### Logistic Regression
 
 Despite the name, logistic regression is a **classification** algorithm. It
 outputs the probability that an observation belongs to a class.
@@ -2036,7 +2005,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Understanding Classification Metrics
+#### Understanding Classification Metrics
 
 ```{python}
 # Manual illustration
@@ -2066,9 +2035,7 @@ print(metrics_df.round(3))
 > actual churners) is often more important than Precision — missing a churner is
 > costlier than an unnecessary retention call.
 
----
-
-### Student Task 3.3
+### Student Task
 
 A bank wants to classify loan applications as **Approved** or **Denied**.
 
@@ -2083,53 +2050,50 @@ A bank wants to classify loan applications as **Approved** or **Denied**.
 # Reload df_loan from Session 3.1 if needed
 ```
 
----
-
-### Evaluation Questions 3.3
+### Evaluation Questions
 
 1. Logistic Regression outputs a:
    a) Continuous value like revenue
-   b) Probability between 0 and 1 (correct)
+   b) Probability between 0 and 1
    c) Cluster label
    d) Feature importance score
 
 2. **Recall** (sensitivity) measures:
    a) Of all predicted positives, how many are correct
-   b) Of all actual positives, how many were correctly predicted (correct)
+   b) Of all actual positives, how many were correctly predicted
    c) The overall fraction of correct predictions
    d) The harmonic mean of precision and recall
 
 3. A confusion matrix shows:
    a) Which features are most confusing for the model
-   b) True and false positives and negatives (correct)
+   b) True and false positives and negatives
    c) The correlation between features
    d) Model training time
 
 4. In which business scenario is **high recall** most critical?
    a) Recommending products to customers
    b) Predicting email open rates
-   c) Detecting fraudulent transactions (correct)
+   c) Detecting fraudulent transactions
    d) Forecasting annual revenue
 
 5. KNN classifies a new point by:
    a) Fitting a straight decision boundary
-   b) Looking at the k closest training examples and taking a majority vote (correct)
+   b) Looking at the k closest training examples and taking a majority vote
    c) Building a tree of decision rules
    d) Computing the probability using a sigmoid function
 
----
-
 ## Session 3.4: Decision Trees and Random Forests {#sec-34}
 
-::: {.callout-note icon=false}
-## Objectives
-By the end of this section you will be able to:
+### Objective
 
 - Build and visualise a Decision Tree classifier.
 - Explain overfitting and use `max_depth` to control tree complexity.
 - Train a Random Forest and understand how ensemble averaging reduces variance.
 - Apply cross-validation to produce a reliable performance estimate.
-:::
+
+**Keywords:** Decision Tree, `max_depth`, overfitting, Random Forest, ensemble learning, cross-validation
+
+### Key Concepts
 
 > **Cooking analogy:** A **Decision Tree** is a **flowchart pinned to the
 > kitchen wall**: *"Is the meat temperature above 75 °C? Yes → rest 5 minutes.
@@ -2142,7 +2106,9 @@ By the end of this section you will be able to:
 Decision Trees and Random Forests are among the most popular algorithms in
 business ML because they are **interpretable** and handle mixed data types well.
 
-### Decision Trees
+### Python Example Code
+
+#### Decision Trees
 
 A Decision Tree splits data into groups by asking a series of yes/no questions.
 
@@ -2197,7 +2163,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Overfitting in Decision Trees
+#### Overfitting in Decision Trees
 
 > **Cooking analogy:** A tree that grows too deep is like a chef who **memorises
 > one customer's exact order** down to every quirk, instead of learning to cook
@@ -2228,7 +2194,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Random Forest — Ensemble Learning
+#### Random Forest — Ensemble Learning
 
 A Random Forest builds **many decision trees** on random data subsets, then
 **averages** their predictions — like asking **100 experienced chefs** to each
@@ -2267,9 +2233,7 @@ cv_scores = cross_val_score(rf, X, y, cv=5, scoring="accuracy")
 print(f"5-Fold CV Accuracy: {cv_scores.mean():.2%} ± {cv_scores.std():.2%}")
 ```
 
----
-
-### Student Task 3.4
+### Student Task
 
 1. Train a `DecisionTreeClassifier` on the loan approval dataset (`df_loan`) with `max_depth=4`.
 2. Visualise the tree and identify the most important splitting feature at the root.
@@ -2281,41 +2245,37 @@ print(f"5-Fold CV Accuracy: {cv_scores.mean():.2%} ± {cv_scores.std():.2%}")
 # Your code here
 ```
 
----
-
-### Evaluation Questions 3.4
+### Evaluation Questions
 
 1. What is the purpose of `max_depth` in a Decision Tree?
    a) Limits the number of features used
-   b) Limits how many levels deep the tree can grow, preventing overfitting (correct)
+   b) Limits how many levels deep the tree can grow, preventing overfitting
    c) Sets the number of trees in the forest
    d) Controls the learning rate
 
 2. A Random Forest improves over a single Decision Tree by:
    a) Using a more complex mathematical formula
-   b) Averaging predictions of many trees trained on random subsets (correct)
+   b) Averaging predictions of many trees trained on random subsets
    c) Using gradient descent
    d) Selecting only the most important features
 
 3. Feature importance in a Random Forest reflects:
    a) The correlation of each feature with the target
-   b) How much each feature reduces impurity across all trees (correct)
+   b) How much each feature reduces impurity across all trees
    c) The number of times each feature appears in the data
    d) The p-value of each feature
 
 4. Cross-validation helps evaluate a model by:
    a) Training the model multiple times with different hyperparameters
-   b) Testing the model on multiple different train/test splits (correct)
+   b) Testing the model on multiple different train/test splits
    c) Reducing the training dataset size
    d) Automatically tuning the number of trees
 
 5. Which statement about Decision Trees is TRUE?
    a) They always require feature scaling
    b) They cannot handle categorical variables
-   c) A very deep tree typically overfits to training data (correct)
+   c) A very deep tree typically overfits to training data
    d) They produce a linear decision boundary
-
----
 
 # Module 4: Business Applications of Machine Learning {#sec-module4}
 
@@ -2324,15 +2284,16 @@ Marketing, Finance, and Operations.
 
 ## Session 4.1: Machine Learning in Marketing {#sec-41}
 
-::: {.callout-note icon=false}
-## Objectives
-By the end of this section you will be able to:
+### Objective
 
 - Apply K-Means clustering to segment customers using RFM data.
 - Use the elbow method to select an appropriate number of clusters.
 - Build and evaluate a churn prediction model using AUC-ROC.
 - Translate model outputs into actionable marketing strategies.
-:::
+
+**Keywords:** customer segmentation, K-Means, RFM, elbow method, churn prediction, AUC-ROC
+
+### Key Concepts
 
 > **Cooking analogy:** A great restaurant does not serve every guest the same
 > fixed menu — it learns their preferences and personalises the experience. A
@@ -2344,7 +2305,9 @@ By the end of this section you will be able to:
 Marketing generates rich customer data that ML can turn into competitive
 advantages: personalised offers, targeted campaigns, and churn prevention.
 
-### Customer Segmentation with K-Means
+### Python Example Code
+
+#### Customer Segmentation with K-Means
 
 ```{python}
 import pandas as pd
@@ -2421,7 +2384,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Churn Prediction Model
+#### Churn Prediction Model
 
 ```{python}
 from sklearn.ensemble import RandomForestClassifier
@@ -2458,9 +2421,7 @@ plt.tight_layout()
 plt.show()
 ```
 
----
-
-### Student Task 4.1
+### Student Task
 
 Your marketing manager wants to design targeted email campaigns for different customer groups.
 
@@ -2472,19 +2433,17 @@ Your marketing manager wants to design targeted email campaigns for different cu
 # Your code here
 ```
 
----
-
-### Evaluation Questions 4.1
+### Evaluation Questions
 
 1. **RFM** in customer analytics stands for:
    a) Revenue, Frequency, Market
-   b) Recency, Frequency, Monetary (correct)
+   b) Recency, Frequency, Monetary
    c) Return, Function, Model
    d) Risk, Forecast, Margin
 
 2. The "elbow" in a K-Means elbow plot indicates:
    a) The maximum number of clusters allowed
-   b) The point where adding more clusters yields diminishing returns (correct)
+   b) The point where adding more clusters yields diminishing returns
    c) An error in the data
    d) The optimal feature count
 
@@ -2492,33 +2451,32 @@ Your marketing manager wants to design targeted email campaigns for different cu
    a) Supervised learning
    b) Reinforcement learning
    c) Semi-supervised learning
-   d) Unsupervised learning (correct)
+   d) Unsupervised learning
 
 4. AUC-ROC of 0.5 indicates:
    a) Perfect classification
    b) 50 % accuracy
-   c) Model is no better than random guessing (correct)
+   c) Model is no better than random guessing
    d) 50 % of customers will churn
 
 5. A **false negative** in churn prediction means:
    a) Predicting a customer will churn when they will not
    b) Correctly identifying a loyal customer
-   c) Predicting a customer will stay when they actually churn (correct)
+   c) Predicting a customer will stay when they actually churn
    d) Correctly predicting a churner
-
----
 
 ## Session 4.2: Machine Learning in Finance {#sec-42}
 
-::: {.callout-note icon=false}
-## Objectives
-By the end of this section you will be able to:
+### Objective
 
 - Build a credit scoring model using Gradient Boosting.
 - Evaluate a financial risk model with AUC-ROC and a classification report.
 - Apply Isolation Forest for unsupervised fraud and anomaly detection.
 - Discuss ethical considerations in algorithmic financial decision-making.
-:::
+
+**Keywords:** credit scoring, Gradient Boosting, fraud detection, Isolation Forest, AUC-ROC, algorithmic fairness
+
+### Key Concepts
 
 > **Cooking analogy:** A finance team is like a **head chef managing a large
 > restaurant kitchen**: they must decide which suppliers (borrowers) are reliable,
@@ -2530,7 +2488,9 @@ By the end of this section you will be able to:
 Finance teams use ML for credit scoring, fraud detection, portfolio management,
 and risk assessment.
 
-### Credit Scoring Model
+### Python Example Code
+
+#### Credit Scoring Model
 
 ```{python}
 import pandas as pd
@@ -2601,7 +2561,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Fraud Detection
+#### Fraud Detection
 
 ```{python}
 from sklearn.ensemble import IsolationForest
@@ -2629,9 +2589,7 @@ tp = ((df_fraud["True_Fraud"] == 1) & (df_fraud["Predicted_Fraud"] == 1)).sum()
 print(f"Fraud correctly flagged (Recall): {tp/n_fraud:.1%}")
 ```
 
----
-
-### Student Task 4.2
+### Student Task
 
 1. Using `df_credit`, plot **feature importance** for the Gradient Boosting model. Which three factors most strongly predict loan default?
 2. Create a bar chart showing **average default rate by number of existing loans** (`Num_Loans`). What pattern emerges?
@@ -2641,53 +2599,50 @@ print(f"Fraud correctly flagged (Recall): {tp/n_fraud:.1%}")
 # Your code here
 ```
 
----
-
-### Evaluation Questions 4.2
+### Evaluation Questions
 
 1. In credit scoring, a **high AUC-ROC** score indicates:
    a) The model makes many false positives
-   b) The model is good at distinguishing defaulters from non-defaulters (correct)
+   b) The model is good at distinguishing defaulters from non-defaulters
    c) The loan approval rate is high
    d) The model was trained on a large dataset
 
 2. **Gradient Boosting** builds models by:
    a) Training one large decision tree
    b) Averaging many independent trees in parallel
-   c) Sequentially adding trees that correct previous errors (correct)
+   c) Sequentially adding trees that correct previous errors
    d) Clustering customers before prediction
 
 3. An Isolation Forest detects anomalies by:
    a) Calculating the distance from cluster centroids
-   b) Identifying points that are easy to isolate in fewer splits (correct)
+   b) Identifying points that are easy to isolate in fewer splits
    c) Using logistic regression probabilities
    d) Training on only fraudulent transactions
 
 4. Why is **class imbalance** a challenge in fraud detection?
    a) Fraud happens too frequently
-   b) The model may learn to predict "no fraud" for all cases and still get high accuracy (correct)
+   b) The model may learn to predict "no fraud" for all cases and still get high accuracy
    c) There are too many features in financial datasets
    d) Neural networks cannot detect fraud
 
 5. What does `predict_proba()` return for a binary classifier?
    a) The predicted class label (0 or 1)
    b) The feature importance array
-   c) A probability for each class (correct)
+   c) A probability for each class
    d) The confusion matrix
-
----
 
 ## Session 4.3: Machine Learning in Operations {#sec-43}
 
-::: {.callout-note icon=false}
-## Objectives
-By the end of this section you will be able to:
+### Objective
 
 - Build a demand forecasting model using engineered time-based features.
 - Explain why time-series data must not be shuffled before splitting.
 - Train a predictive maintenance classifier on machine sensor data.
 - Articulate the business value of predictive versus reactive maintenance.
-:::
+
+**Keywords:** demand forecasting, time series, feature engineering, predictive maintenance, sensor data
+
+### Key Concepts
 
 > **Cooking analogy:** A well-run kitchen never runs out of ingredients and
 > never lets equipment break down during service. **Demand forecasting** tells
@@ -2700,7 +2655,9 @@ By the end of this section you will be able to:
 Operations teams use ML for demand forecasting, supply chain optimisation,
 quality control, and predictive maintenance.
 
-### Demand Forecasting
+### Python Example Code
+
+#### Demand Forecasting
 
 ```{python}
 import pandas as pd
@@ -2767,7 +2724,7 @@ plt.tight_layout()
 plt.show()
 ```
 
-### Predictive Maintenance
+#### Predictive Maintenance
 
 ```{python}
 np.random.seed(22)
@@ -2805,9 +2762,7 @@ print(classification_report(y_mte, rf_maint.predict(X_mte),
                              target_names=["OK","Failure"]))
 ```
 
----
-
-### Student Task 4.3
+### Student Task
 
 1. Using `df_ops`, investigate whether **promotions** significantly increase demand. Calculate average demand with and without a promotion.
 2. Retrain the demand forecasting model adding a **Lag_1_Demand** feature (last week's demand). Does R² improve?
@@ -2818,53 +2773,50 @@ print(classification_report(y_mte, rf_maint.predict(X_mte),
 # Your code here
 ```
 
----
-
-### Evaluation Questions 4.3
+### Evaluation Questions
 
 1. Why should demand forecasting data **not be shuffled** before splitting train/test?
    a) Shuffling causes data loss
-   b) The time sequence must be preserved so the model does not see future data (correct)
+   b) The time sequence must be preserved so the model does not see future data
    c) Shuffling makes models slower to train
    d) Demand data is already sorted by default
 
 2. A **lag feature** (e.g., last week's demand) is useful because:
    a) It reduces the training set size
-   b) It captures temporal patterns and autocorrelation (correct)
+   b) It captures temporal patterns and autocorrelation
    c) It replaces the need for trend features
    d) It removes seasonality from the data
 
 3. **Predictive maintenance** uses ML to:
    a) Automate equipment purchasing
    b) Identify which machines are most expensive
-   c) Predict equipment failure before it occurs to schedule proactive maintenance (correct)
+   c) Predict equipment failure before it occurs to schedule proactive maintenance
    d) Optimise the number of shifts per day
 
 4. What is the business benefit of reducing **false negatives** in a machine failure model?
    a) Fewer unnecessary maintenance interventions
-   b) Lower probability of unexpected breakdowns and costly downtime (correct)
+   b) Lower probability of unexpected breakdowns and costly downtime
    c) Better accuracy on the training set
    d) Reduced energy consumption
 
 5. Which ML model type is most appropriate for **predicting a continuous quantity** like weekly demand?
    a) Logistic Regression
    b) K-Means Clustering
-   c) Random Forest Regressor (correct)
+   c) Random Forest Regressor
    d) Isolation Forest
-
----
 
 ## Session 4.4: Building End-to-End Machine Learning Solutions {#sec-44}
 
-::: {.callout-note icon=false}
-## Objectives
-By the end of this section you will be able to:
+### Objective
 
 - Chain preprocessing and modelling into a reusable sklearn `Pipeline`.
 - Tune hyperparameters systematically using `GridSearchCV`.
 - Save and reload a trained model using `joblib`.
 - Identify key indicators for monitoring a deployed model in production.
-:::
+
+**Keywords:** `Pipeline`, `GridSearchCV`, hyperparameter tuning, `joblib`, model deployment, model monitoring
+
+### Key Concepts
 
 > **Cooking analogy:** A model that lives only in one script is like a recipe
 > that never leaves the test kitchen — impressive in private, useless in
@@ -2877,7 +2829,9 @@ By the end of this section you will be able to:
 Delivering an ML model as a business solution requires more than good accuracy.
 This section covers pipelines, model persistence, and performance monitoring.
 
-### Sklearn Pipelines
+### Python Example Code
+
+#### Sklearn Pipelines
 
 A **Pipeline** chains preprocessing and modelling into a single reusable object
 — like a **kitchen assembly line**: raw ingredients enter at one end and pass
@@ -2930,7 +2884,7 @@ from sklearn.metrics import accuracy_score
 print(f"Pipeline Accuracy: {accuracy_score(y_te, y_pred_pipe):.2%}")
 ```
 
-### Hyperparameter Tuning with GridSearchCV
+#### Hyperparameter Tuning with GridSearchCV
 
 > **Cooking analogy:** `GridSearchCV` is a **structured tasting panel**. You
 > systematically try every combination of oven temperature and cooking time, ask
@@ -2952,7 +2906,7 @@ print(f"Best CV Accuracy: {gs.best_score_:.2%}")
 print(f"Test Accuracy   : {gs.score(X_te, y_te):.2%}")
 ```
 
-### Saving and Loading Models
+#### Saving and Loading Models
 
 > **Cooking analogy:** Saving a model with `joblib` is like **laminating the
 > winning recipe card** and pinning it permanently to the kitchen wall. Any
@@ -2987,7 +2941,7 @@ print(f"\nLoan Application Decision: {outcome}")
 print(f"Approval Probability: {probability:.2%}")
 ```
 
-### Model Monitoring Checklist
+#### Model Monitoring Checklist
 
 Once a model is deployed, track these indicators:
 
@@ -3020,9 +2974,7 @@ plt.tight_layout()
 plt.show()
 ```
 
----
-
-### Student Task 4.4
+### Student Task
 
 Build a complete end-to-end ML solution for the **customer churn** dataset:
 
@@ -3036,25 +2988,23 @@ Build a complete end-to-end ML solution for the **customer churn** dataset:
 # Your code here
 ```
 
----
-
-### Evaluation Questions 4.4
+### Evaluation Questions
 
 1. What is the primary benefit of using an sklearn `Pipeline`?
    a) It automatically improves model accuracy
-   b) It chains preprocessing and modelling into one reproducible object (correct)
+   b) It chains preprocessing and modelling into one reproducible object
    c) It replaces the need for cross-validation
    d) It speeds up data loading
 
 2. In `GridSearchCV`, the parameter `cv=5` means:
    a) Only 5 hyperparameter combinations are tested
-   b) The model is evaluated using 5-fold cross-validation (correct)
+   b) The model is evaluated using 5-fold cross-validation
    c) Training runs for 5 epochs
    d) The best 5 features are selected
 
 3. **Data drift** occurs when:
    a) The model's code has a bug
-   b) The distribution of input features changes over time (correct)
+   b) The distribution of input features changes over time
    c) The model is retrained too frequently
    d) The training data has too many rows
 
@@ -3062,15 +3012,13 @@ Build a complete end-to-end ML solution for the **customer churn** dataset:
    a) `joblib.save()`
    b) `joblib.export()`
    c) `joblib.store()`
-   d) `joblib.dump()` (correct)
+   d) `joblib.dump()`
 
 5. Why should a deployed ML model be **retrained periodically**?
    a) To increase the size of the training dataset automatically
    b) Because older models always have bugs that need fixing
-   c) Because real-world data distributions change over time, causing model performance to degrade (correct)
+   c) Because real-world data distributions change over time, causing model performance to degrade
    d) sklearn models expire after 12 months
-
----
 
 # Midterm Exam Preparation {#sec-midterm}
 
@@ -3175,7 +3123,6 @@ plt.tight_layout()
 plt.show()
 ```
 
----
 
 # Summary and Key Takeaways {#sec-summary}
 
@@ -3192,3 +3139,285 @@ plt.show()
 2. **Apply to your domain**: Every industry has data — find problems in your area.
 3. **Communicate clearly**: A model you cannot explain to a business audience has limited value.
 4. **Stay ethical**: Understand bias, fairness, and regulatory requirements (GDPR, Equal Credit Opportunity Act).
+
+# Appendix: Standard Answers to Evaluation Questions
+
+## Module 1: Python Programming Fundamentals
+
+### Session 1.1: Python Basics and Conditional Statements
+
+1. **What is the output of `print(type(3.14))`?**\
+   b) `<class 'float'>`
+
+2. **Which operator checks whether two values are equal in Python?**\
+   c) `==`
+
+3. **In the code `if x > 10 and y < 5:`, the block executes when:**\
+   b) Both conditions are true
+
+4. **What does an f-string do?**\
+   c) Embeds variable values inside a string literal
+
+5. **What value does `is_profitable = not True` store?**\
+   d) `False`
+
+### Session 1.2: Loops in Python
+
+1. **What does `range(2, 10, 2)` produce?**\
+   a) `[2, 4, 6, 8]`
+
+2. **The statement `total += sale` is equivalent to:**\
+   d) `total = total + sale`
+
+3. **Which statement immediately exits a loop?**\
+   c) `break`
+
+4. **A `while` loop is best used when:**\
+   b) The number of iterations depends on a condition
+
+5. **What is the output of `[x2 for x in range(1, 4)]`?**\
+   a) `[1, 4, 9]`
+
+### Session 1.3: Lists, Dictionaries, and Tuples
+
+1. **What is the index of the first element in a Python list?**\
+   c) `0`
+
+2. **Which method adds an item to the end of a list?**\
+   b) `append()`
+
+3. **What distinguishes a tuple from a list?**\
+   c) Tuples cannot be changed after creation
+
+4. **How do you access the value for key `"salary"` in a dictionary `emp`?**\
+   b) `emp["salary"]`
+
+5. **Which expression creates a list of even numbers from 2 to 10?**\
+   b) `[x for x in range(2, 11, 2)]`
+
+### Session 1.4: Introduction to NumPy and Pandas
+
+1. **Which NumPy method calculates the mean of an array?**\
+   b) `np.mean()`
+
+2. **What does `df.shape` return for a DataFrame with 100 rows and 5 columns?**\
+   c) `(100, 5)`
+
+3. **Which method shows the first 5 rows of a DataFrame?**\
+   d) `df.head()`
+
+4. **`df[df["Sales"] > 10000]` is an example of:**\
+   b) Filtering rows based on a condition
+
+5. **What does `df.groupby("Region").agg({"Sales": "sum"})` produce?**\
+   b) Total sales for each region
+
+## Module 2: Exploratory Data Analysis (EDA)
+
+### Session 2.1: Handling Missing Data
+
+1. **Which method returns a Boolean DataFrame showing where values are missing?**\
+   b) `df.isna()`
+
+2. **When is replacing missing values with the median preferred over the mean?**\
+   c) When outliers are present in the column
+
+3. **Filling missing values using values from the previous row is called:**\
+   c) Forward fill
+
+4. **If 40% of values in a column are missing, which action is most appropriate?**\
+   c) Investigate why data is missing and consider dropping the column
+
+5. **`df.dropna()` removes:**\
+   c) Any row that contains at least one missing value
+
+### Session 2.2: Scaling and Normalizing Data
+
+1. **After Min-Max scaling, what is the range of values?**\
+   c) 0 to 1
+
+2. **After Standardisation, what is the approximate mean of each feature?**\
+   c) 0
+
+3. **Which type of model generally does NOT require feature scaling?**\
+   d) Decision Tree
+
+4. **What is the formula for a z-score?**\
+   b) $(x - \mu) / \sigma$
+
+5. **Which `sklearn` class is used for Standardisation?**\
+   c) `StandardScaler`
+
+### Session 2.3: Identifying Key Features
+
+1. **A correlation of −0.75 between two variables indicates:**\
+   d) A strong negative relationship
+
+2. **Feature importance from a Random Forest measures:**\
+   b) How much each feature reduces prediction error
+
+3. **A feature with near-zero variance should likely be:**\
+   c) Removed — it carries little information
+
+4. **Why is feature selection important in business ML models?**\
+   b) It reduces model complexity and improves interpretability
+
+5. **Which seaborn function creates a correlation heatmap?**\
+   c) `sns.heatmap()`
+
+### Session 2.4: Data Visualization for EDA
+
+1. **Which chart type best shows the distribution of a single continuous variable?**\
+   c) Histogram
+
+2. **Box plots are especially useful for:**\
+   c) Identifying outliers and comparing group distributions
+
+3. **In a scatter plot, what does a positive slope indicate?**\
+   b) As x increases, y increases
+
+4. **What does the `kde=True` argument add to `sns.histplot()`?**\
+   b) A smooth probability density curve overlaid on the histogram
+
+5. **`df.groupby("Category")["Sales"].mean()` returns:**\
+   b) The average sales for each category
+
+## Module 3: Introduction to Machine Learning
+
+### Session 3.1: Machine Learning Concepts and Workflow
+
+1. **Which step must come before fitting a scaler?**\
+   b) Splitting data into train and test sets
+
+2. **Data leakage occurs when:**\
+   b) Test set information influences model training
+
+3. **The `test_size=0.2` argument means:**\
+   b) 20 % of the data is held out for testing
+
+4. **In supervised learning, the label or target variable is:**\
+   b) The variable you are trying to predict
+
+5. **The bias-variance trade-off describes the balance between:**\
+   b) Overfitting (high variance) and underfitting (high bias)
+
+### Session 3.2: Simple Regression Models
+
+1. **R² = 0.85 means the model explains what percentage of variance in the target?**\
+   b) 85 %
+
+2. **Which metric is most sensitive to large prediction errors?**\
+   c) RMSE
+
+3. **Linear regression assumes the relationship between features and target is:**\
+   b) Linear
+
+4. **`model.coef_` returns:**\
+   c) The learned weights for each feature
+
+5. **If a regression coefficient for `Ad_Budget` is positive, it means:**\
+   b) Higher ad spend predicts higher sales
+
+### Session 3.3: Simple Classification Models
+
+1. **Logistic Regression outputs a:**\
+   b) Probability between 0 and 1
+
+2. **Recall (sensitivity) measures:**\
+   b) Of all actual positives, how many were correctly predicted
+
+3. **A confusion matrix shows:**\
+   b) True and false positives and negatives
+
+4. **In which business scenario is high recall most critical?**\
+   c) Detecting fraudulent transactions
+
+5. **KNN classifies a new point by:**\
+   b) Looking at the k closest training examples and taking a majority vote
+
+### Session 3.4: Decision Trees and Random Forests
+
+1. **What is the purpose of `max_depth` in a Decision Tree?**\
+   b) Limits how many levels deep the tree can grow, preventing overfitting
+
+2. **A Random Forest improves over a single Decision Tree by:**\
+   b) Averaging predictions of many trees trained on random subsets
+
+3. **Feature importance in a Random Forest reflects:**\
+   b) How much each feature reduces impurity across all trees
+
+4. **Cross-validation helps evaluate a model by:**\
+   b) Testing the model on multiple different train/test splits
+
+5. **Which statement about Decision Trees is TRUE?**\
+   c) A very deep tree typically overfits to training data
+
+## Module 4: Business Applications of Machine Learning
+
+### Session 4.1: Machine Learning in Marketing
+
+1. **RFM in customer analytics stands for:**\
+   b) Recency, Frequency, Monetary
+
+2. **The "elbow" in a K-Means elbow plot indicates:**\
+   b) The point where adding more clusters yields diminishing returns
+
+3. **K-Means is an example of which type of learning?**\
+   d) Unsupervised learning
+
+4. **AUC-ROC of 0.5 indicates:**\
+   c) Model is no better than random guessing
+
+5. **A false negative in churn prediction means:**\
+   c) Predicting a customer will stay when they actually churn
+
+### Session 4.2: Machine Learning in Finance
+
+1. **In credit scoring, a high AUC-ROC score indicates:**\
+   b) The model is good at distinguishing defaulters from non-defaulters
+
+2. **Gradient Boosting builds models by:**\
+   c) Sequentially adding trees that correct previous errors
+
+3. **An Isolation Forest detects anomalies by:**\
+   b) Identifying points that are easy to isolate in fewer splits
+
+4. **Why is class imbalance a challenge in fraud detection?**\
+   b) The model may learn to predict "no fraud" for all cases and still get high accuracy
+
+5. **What does `predict_proba()` return for a binary classifier?**\
+   c) A probability for each class
+
+### Session 4.3: Machine Learning in Operations
+
+1. **Why should demand forecasting data not be shuffled before splitting train/test?**\
+   b) The time sequence must be preserved so the model does not see future data
+
+2. **A lag feature (e.g., last week's demand) is useful because:**\
+   b) It captures temporal patterns and autocorrelation
+
+3. **Predictive maintenance uses ML to:**\
+   c) Predict equipment failure before it occurs to schedule proactive maintenance
+
+4. **What is the business benefit of reducing false negatives in a machine failure model?**\
+   b) Lower probability of unexpected breakdowns and costly downtime
+
+5. **Which ML model type is most appropriate for predicting a continuous quantity like weekly demand?**\
+   c) Random Forest Regressor
+
+### Session 4.4: Building End-to-End Machine Learning Solutions
+
+1. **What is the primary benefit of using an sklearn `Pipeline`?**\
+   b) It chains preprocessing and modelling into one reproducible object
+
+2. **In `GridSearchCV`, the parameter `cv=5` means:**\
+   b) The model is evaluated using 5-fold cross-validation
+
+3. **Data drift occurs when:**\
+   b) The distribution of input features changes over time
+
+4. **Which `joblib` function saves a trained model to disk?**\
+   d) `joblib.dump()`
+
+5. **Why should a deployed ML model be retrained periodically?**\
+   c) Because real-world data distributions change over time, causing model performance to degrade
