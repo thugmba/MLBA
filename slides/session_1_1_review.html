@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 1.1: Python Basics and Conditional Statements</title>
+<style>
+:root{--ink:#0f172a;--navy:#1e3a8a;--blue:#1d4ed8;--soft:#334155;--line:#cbd5e1;--tint:#eff6ff;--paper:#f8fafc}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0f172a;overflow:hidden}
+body{font-family:Inter,"Segoe UI",-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--s,1))}
+.slide{display:none;width:1920px;height:1080px;padding:64px 88px 36px;background:#fff;flex-direction:column;overflow:hidden}
+.slide.on{display:flex}
+header{flex-shrink:0;margin-bottom:40px}
+h1{font-size:58px;line-height:1.14;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+header p{font-size:31px;line-height:1.4;color:var(--soft);margin-top:14px;max-width:1600px}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:32px}
+footer{flex-shrink:0;display:flex;justify-content:space-between;margin-top:28px;padding-top:16px;border-top:2px solid var(--line);font-size:20px;color:#475569}
+.row{display:grid;gap:32px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:34px 38px}
+h2{font-size:36px;line-height:1.25;font-weight:750;margin-bottom:14px}
+.body p,li,td,th{font-size:30px;line-height:1.42}
+li{margin:12px 0}ul,ol{padding-left:42px}li::marker{color:var(--blue);font-weight:700}
+code{font-family:Consolas,"SF Mono",Menlo,"DejaVu Sans Mono",monospace;font-size:.93em;background:#e2e8f0;border-radius:6px;padding:2px 9px}
+pre{background:#0f172a;color:#f1f5f9;border-radius:16px;padding:32px 38px;font-family:Consolas,"SF Mono",Menlo,"DejaVu Sans Mono",monospace;font-size:30px;line-height:1.55;white-space:pre-wrap}
+pre .c{color:#a8b5c8}pre .k{color:#93c5fd}pre .s{color:#86efac}
+.lab{font-size:25px;font-weight:700;color:var(--navy);margin-bottom:12px}
+.note{background:var(--tint);border-radius:16px;padding:26px 36px;font-size:30px;line-height:1.4}
+a{color:var(--blue);text-underline-offset:5px}
+table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--navy);border-bottom:4px solid var(--navy);padding:16px 22px}td{border-bottom:2px solid var(--line);padding:21px 22px;vertical-align:top}
+.body{justify-content:flex-start}.body p,li,td,th,.note{font-size:33px}.big li{font-size:42px;margin:24px 0}
+.tag{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:4px 18px;margin-right:12px}
+.turn{border-left:22px solid var(--blue);padding-left:66px}.go{background:var(--tint);border-color:#93c5fd}.turn li{margin:18px 0}
+.plan td,.plan th{font-size:31px;padding:13px 20px}.plan .br td{background:var(--tint)}.gl td,.gl th{font-size:33px;padding:16px 20px}
+.ide p{font-size:26px!important}.title p{font-size:38px!important}
+.turn li,.turn h2{font-size:39px}.card p,.card li{font-size:35px}.roomy .card p,.roomy .card li,.roomy li{font-size:39px!important}.roomy h2{font-size:42px}
+/* title */
+.title{background:var(--navy);color:#fff;justify-content:center}
+.title h1{font-size:98px;max-width:1500px}.title p{font-size:36px;line-height:1.45;color:#dbeafe;margin-top:36px;max-width:1350px}
+.title .who{font-size:28px;margin-top:84px;color:#dbeafe}
+/* IDE sketch */
+.ide{display:grid;grid-template-columns:330px 1fr 380px;grid-template-rows:1fr 235px;height:610px;border:3px solid var(--ink);border-radius:18px;overflow:hidden}
+.ide>div{padding:24px 28px;border:1px solid var(--line)}
+.ide h2{font-size:31px;margin-bottom:8px;color:var(--navy)}.ide p{font-size:26px;line-height:1.38}
+.ide .ex{grid-row:1/3;background:var(--paper)}.ide .ag{grid-row:1/3;grid-column:3;background:var(--tint)}
+.ide .tm{background:#0f172a;color:#f1f5f9}.ide .tm h2{color:#93c5fd}
+.ide .file{font-family:Consolas,Menlo,"DejaVu Sans Mono",monospace;font-size:24px;line-height:1.6;color:var(--soft);margin-top:18px;white-space:pre}
+#bar{position:fixed;left:0;bottom:0;height:5px;background:#60a5fa;z-index:3}
+#nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;display:flex;gap:6px;z-index:4;opacity:0;transition:opacity .2s}
+body:hover #nav.show,#nav:focus-within{opacity:1}
+#nav button,#nav select{font:600 15px inherit;font-family:inherit;padding:9px 13px;border:1px solid #94a3b8;border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;max-width:300px}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible;background:#fff}#stage{position:static;transform:none;height:auto}.slide{display:flex!important;break-after:page}#nav,#bar{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main id="stage">
+<section class="slide title"><h1>Python Basics and Conditional Statements</h1><p>Machine Learning for Business Analytics · Turn business rules into executable decisions</p><div class="who">Session 1.1</div></section>
+<section class="slide"><header><h1>Today: from values to decisions</h1></header><div class="body"><ol class="big"><li>Store text, numbers, and true/false values</li><li>Calculate sales and format the result</li><li>Compare values with Python operators</li><li>Write and test a discount policy</li></ol></div></section>
+<section class="slide"><header><h1>Variables give business values a name</h1></header><div class="body"><pre>company = "Acme Corp"      # str: text
+revenue = 4_500_000        # int: whole number
+profit_margin = 0.18       # float: decimal
+is_profitable = True       # bool: True or False
+
+print(company, revenue)
+print(type(profit_margin))</pre><div class="note"><code>=</code> assigns a value. Use <code>type()</code> to inspect its type.</div></div></section>
+<section class="slide"><header><h1>Use arithmetic to calculate net sales</h1></header><div class="body"><pre>price = 250
+units_sold = 1200
+total_sales = price * units_sold
+discount = total_sales * 0.05
+net_sales = total_sales - discount
+
+print(f"Total: ${total_sales:,}")
+print(f"Net:   ${net_sales:,.2f}")</pre><div class="note">Output: <b>Total: $300,000</b> and <b>Net: $285,000.00</b>. An f-string inserts and formats values inside braces.</div></div></section>
+<section class="slide"><header><h1>Comparisons produce True or False</h1></header><div class="body"><table><tr><th>Operator</th><th>Meaning</th><th>Example</th></tr><tr><td><code>==</code> / <code>!=</code></td><td>Equal / not equal</td><td><code>sales == 1000</code></td></tr><tr><td><code>&gt;</code> / <code>&lt;</code></td><td>Greater / less than</td><td><code>cost &lt; budget</code></td></tr><tr><td><code>&gt;=</code> / <code>&lt;=</code></td><td>Greater / less than or equal</td><td><code>age &gt;= 18</code></td></tr></table><div class="note"><code>=</code> assigns; <code>==</code> compares.</div></div></section>
+<section class="slide"><header><h1>Use if, elif, and else to select a path</h1></header><div class="body"><pre>quarterly_profit = 85_000
+
+if quarterly_profit &gt; 100_000:
+    print("Outstanding quarter")
+elif quarterly_profit &gt; 50_000:
+    print("Good quarter")
+elif quarterly_profit &gt; 0:
+    print("Review costs")
+else:
+    print("Action required")</pre><div class="note">Python checks conditions in order and runs the first matching branch. Indent the statements inside each branch.</div></div></section>
+<section class="slide"><header><h1>Combine business conditions</h1></header><div class="body"><pre>customer_age = 35
+account_value = 120_000
+
+if customer_age &gt;= 30 and account_value &gt;= 100_000:
+    print("Eligible for premium services")
+else:
+    print("Standard services")</pre><div class="note"><code>and</code>: both conditions must be true. <code>or</code>: at least one must be true. <code>not</code> reverses a Boolean value.</div></div></section>
+<section class="slide"><header><h1>Practice: translate a discount policy</h1></header><div class="body"><table><tr><th>Purchase amount</th><th>Discount</th></tr><tr><td>$500 or more</td><td>10%</td></tr><tr><td>$200 to less than $500</td><td>5%</td></tr><tr><td>Less than $200</td><td>0%</td></tr></table><div class="note">Which rule should the program check first? Test boundary amounts as well as typical purchases.</div></div></section>
+<section class="slide"><header><h1>Your turn: write the discount program</h1></header><div class="body"><ol class="big"><li>Set <code>purchase_amount = 350</code>.</li><li>Choose a rate with <code>if / elif / else</code>.</li><li>Calculate and print the final price.</li><li>Test at least three values, including boundaries.</li></ol><div class="note">Save a Python script in your course folder and run it in the terminal.</div></div></section>
+<section class="slide"><header><h1>Check your logic with boundary tests</h1></header><div class="body"><table><tr><th>Purchase</th><th>Rate</th><th>Final price</th></tr><tr><td>$199</td><td>0%</td><td>$199.00</td></tr><tr><td>$200</td><td>5%</td><td>$190.00</td></tr><tr><td>$499</td><td>5%</td><td>$474.05</td></tr><tr><td>$500</td><td>10%</td><td>$450.00</td></tr></table><div class="note">If $500 receives 5%, check the order of your conditions.</div></div></section>
+<section class="slide"><header><h1>A possible solution</h1></header><div class="body"><pre>purchase_amount = 350
+
+if purchase_amount &gt;= 500:
+    rate = 0.10
+elif purchase_amount &gt;= 200:
+    rate = 0.05
+else:
+    rate = 0
+
+final_price = purchase_amount * (1 - rate)
+print(f"Final price: ${final_price:,.2f}")</pre></div></section>
+<section class="slide"><header><h1>Check your understanding</h1></header><div class="body"><ol><li>What type is <code>3.14</code>?</li><li>Which operator tests equality?</li><li>When is <code>A and B</code> true?</li><li>What does an f-string do?</li><li>What is the value of <code>not True</code>?</li></ol><div class="note">Submit your script and the results of your test cases. Be ready to explain each branch.</div></div></section>
+</main>
+<div id="bar"></div>
+<div id="nav"><button id="prev" aria-label="Previous slide">←</button><select id="jump" aria-label="Go to slide"></select><button id="next" aria-label="Next slide">→</button><button id="full">Full screen (F)</button></div>
+<script>
+const S=[...document.querySelectorAll('.slide')],$=i=>document.getElementById(i);let n=0,t;
+S.forEach((s,i)=>{const h=s.querySelector('h1').textContent;$('jump').add(new Option((i+1)+'. '+h,i));
+ if(!s.classList.contains('title')){const f=document.createElement('footer');f.innerHTML='<span>Session 1.1: Python Basics and Conditional Statements</span><span>'+(i+1)+' / '+S.length+'</span>';s.append(f)}});
+function go(i,push=true){n=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===n));$('jump').value=n;$('bar').style.width=(n+1)/S.length*100+'%';if(push)history.replaceState(null,'','#'+(n+1))}
+function fit(){document.documentElement.style.setProperty('--s',Math.min(innerWidth/1920,innerHeight/1080))}
+function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+function show(){$('nav').classList.add('show');clearTimeout(t);t=setTimeout(()=>$('nav').classList.remove('show'),2500)}
+addEventListener('resize',fit);addEventListener('mousemove',show);addEventListener('touchstart',show,{passive:true});
+addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1,false));
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.closest('#nav,a'))return;const k=e.key;
+ if(['ArrowRight','PageDown',' '].includes(k))go(n+1);else if(['ArrowLeft','PageUp','Backspace'].includes(k))go(n-1);else if(k==='Home')go(0);else if(k==='End')go(S.length-1);else if(k==='f'||k==='F')full();else return;e.preventDefault()});
+$('prev').onclick=()=>go(n-1);$('next').onclick=()=>go(n+1);$('full').onclick=full;$('jump').onchange=e=>{go(+e.target.value);e.target.blur()};
+let x0;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)go(n+(d<0?1:-1))});
+fit();go((parseInt(location.hash.slice(1))||1)-1);show();
+</script>
+</body>
+</html>
